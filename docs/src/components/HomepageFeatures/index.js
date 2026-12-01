@@ -2,6 +2,9 @@ import clsx from 'clsx';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 import Link from "@docusaurus/Link";
+import {packageConfig} from "@site/projectConfig";
+import Introduction from "@site/introduction.md";
+import {discordURL} from "@site/discordUrl";
 
 export default function HomepageFeatures() {
   return (
@@ -9,22 +12,16 @@ export default function HomepageFeatures() {
       <div className="container">
         <div className="row">
             <div className={clsx("col col--8")}>
-                <Heading as="h1">Introduction</Heading>
-                <p>Lmc Authentication offers middleware to implement authentication in your
-                    application.</p>
-                <p>Lmc Authentication works in the same way as
-                    <Link href='https://docs.mezzio.dev/mezzio-authentication'>Mezzio Authentication</Link>
-                    except that it does not perform any action when authentication does result into a user.
-                </p>
+                <Introduction/>
                 <Heading as="h2">Support</Heading>
                 <ul>
                     <li>File issues at <Link
-                        href="https://github.com/LM-Commons/lmc-authentication/issues">
-                        github.com/LM-Commons/lmc-authentication/issues</Link>.
+                        href={'https://github.com/LM-Commons/'+packageConfig.packageName+'/issues'}>
+                        github.com/LM-Commons/{packageConfig.packageName}/issues</Link>.
                     </li>
-                    <li>Ask questions in the <a
-                        href="https://discord.gg/MSQZQJcS4S">LM-Commons
-                        Discord</a> chat.
+                    <li>Ask questions in the <Link
+                        href={discordURL}>LM-Commons
+                        Discord</Link> chat.
                     </li>
                 </ul>
             </div>
