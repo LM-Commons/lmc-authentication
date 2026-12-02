@@ -4,14 +4,29 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import fs from 'fs';
+import path from 'path';
+import {fileURLToPath} from 'url';
 import {themes as prismThemes} from 'prism-react-renderer';
+import {packageConfig} from "./projectConfig";
+import {discordURL} from "./discordUrl";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+// Add a Changelog navbar link only when docs/changelog.md exists (any case, e.g. CHANGELOG.md
+// as copied by scripts/copy-changelog.js). The doc id is the file name without its extension.
+const docsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'docs');
+const changelogFile = fs.existsSync(docsDir)
+  ? fs.readdirSync(docsDir).find((file) => file.toLowerCase() === 'changelog.md')
+  : undefined;
+const changelogNavItems = changelogFile
+  ? [{type: 'doc', docId: path.parse(changelogFile).name, label: 'Changelog', position: 'right'}]
+  : [];
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Lmc Authentication',
-  tagline: 'Authentication for Mezzio applications',
+  title: packageConfig.title,
+  tagline: packageConfig.tagline,
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -23,12 +38,12 @@ const config = {
   url: 'https://lm-commons.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/lmc-authentication',
+  baseUrl: '/'+packageConfig.packageName,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'lm-commons',
-  projectName: 'lmc-authentication', // Usually your repo name.
+  projectName: packageConfig.projectName,
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
@@ -57,7 +72,7 @@ const config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-              'https://github.com/lm-commons/lmc-authentication/tree/master/docs/',
+              'https://github.com/lm-commons/'+packageConfig.projectName+'/tree/master/docs/',
         },
         blog: {
           showReadingTime: true,
@@ -68,7 +83,7 @@ const config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-              'https://github.com/lm-commons/lmc-authentication/tree/master/docs/',
+            'https://github.com/lm-commons/'+packageConfig.projectName+'/tree/master/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -76,9 +91,6 @@ const config = {
         },
         theme: {
           customCss: './src/css/custom.css',
-        },
-        googleTagManager: {
-          containerId: 'GTM-5PVZSCQ6'
         },
       }),
     ],
@@ -93,9 +105,9 @@ const config = {
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: 'lmc-authentication',
+        title: packageConfig.packageName,
         logo: {
-          alt: 'lmc-authentication',
+          alt: packageConfig.packageName,
           src: 'img/LMC-logo.png',
         },
         items: [
@@ -106,13 +118,14 @@ const config = {
             label: 'Docs',
           },
 //          {to: '/blog', label: 'Blog', position: 'left'},
+          ...changelogNavItems,
             {
                 href: 'https://lm-commons.github.io',
                 label: 'LM-Commons',
                 position: 'right',
             },
           {
-            href: 'https://github.com/lm-commons/lmc-authentication',
+            href: 'https://github.com/lm-commons/'+packageConfig.projectName,
             label: 'GitHub',
             position: 'right',
           },
@@ -126,7 +139,7 @@ const config = {
             items: [
               {
                 label: 'Discord',
-                to: 'https://discord.gg/nAAu7AhR',
+                to: discordURL,
               },
             ],
           },
@@ -135,10 +148,27 @@ const config = {
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/lmc-commons/lmc-authentication',
+                href: `https://github.com/lm-commons/${packageConfig.projectName}`,
               },
             ],
           },
+          {
+            title: 'Other',
+            items: [
+              {
+                label: 'Disclaimer',
+                to: 'disclaimer',
+              },
+              {
+                label: 'Privacy',
+                to: 'privacy',
+              },
+              {
+                label: 'Cookies Policy',
+                to: 'cookies-policy',
+              },
+            ],
+          }
         ],
         copyright: `Copyright © ${new Date().getFullYear()} LM-Commons Organization. Built with Docusaurus.`,
       },

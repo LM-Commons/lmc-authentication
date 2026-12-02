@@ -8,6 +8,12 @@
 /psalm.baseline.xml export-ignore
 /test/ export-ignore
 /autoload-dev/ export-ignore
+/install-theme.* export-ignore
+/.laminas-ci.json export-ignore
+/.markdownlint.json export-ignore
+/renovate.json export-ignore
+/composer.lock export-ignore
 # Set the default behavior, in case people don't have core.autocrlf set.
-* text=auto
+* text=auto eol=lf
 *.php text eol=lf
+*.sh text eol=lf
