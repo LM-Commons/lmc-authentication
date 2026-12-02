@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4b69d19f24fd2bfc5a1a07a28e6663dc",
+    "content-hash": "780df43e0f8ec0dec312c790754cc0e1",
     "packages": [
         {
             "name": "mezzio/mezzio-authentication",
@@ -6119,7 +6119,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "~8.3.0 || ~8.4.0 || ~8.5.0"
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
     },
     "platform-dev": {},
     "platform-overrides": {
