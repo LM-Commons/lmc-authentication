@@ -2,6 +2,38 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.0](https://github.com/LM-Commons/lmc-authentication/releases/tag/1.2.0) - 2026-12-04
+
+##### Release Notes for [1.2.0](https://github.com/LM-Commons/lmc-authentication/milestone/6)
+
+Feature release (minor)
+
+Added support for php 8.6
+
+##### 1.2.0
+
+- Total issues resolved: **3**
+- Total pull requests resolved: **5**
+- Total contributors: **1**
+
+###### Documentation
+
+ - [97: Added CHANGELOG.md](https://github.com/LM-Commons/lmc-authentication/pull/97) thanks to @visto9259
+ - [86: Docs theme install scripts, EOL handling and export-ignore updates](https://github.com/LM-Commons/lmc-authentication/pull/86) thanks to @visto9259
+
+###### Enhancement
+
+ - [87: Added support for php 8.6](https://github.com/LM-Commons/lmc-authentication/pull/87) thanks to @visto9259
+
+###### Dependencies,QA
+
+ - [75: Upgrade psalm](https://github.com/LM-Commons/lmc-authentication/issues/75) thanks to @visto9259
+ - [46: Added support for phpunit v13](https://github.com/LM-Commons/lmc-authentication/pull/46) thanks to @visto9259
+
+###### Dependencies
+
+ - [45: Added support for webmozart/assert v2](https://github.com/LM-Commons/lmc-authentication/pull/45) thanks to @visto9259
+
 ## [1.1.0](https://github.com/LM-Commons/lmc-authentication/releases/tag/1.1.0) - 2026-04-21
 
 ##### Release Notes for [1.1.0](https://github.com/LM-Commons/lmc-authentication/milestone/2)
